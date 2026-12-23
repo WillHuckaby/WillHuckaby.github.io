@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering portfolio</title>
+<meta name="claude:search" content="A mechanical engineering portfolio website styled like a technical drawing sheet, with a name, short bio, portrait and title block at the top. Visitors filter project cards by category and open each one for photos, CAD, drawings and results, then read skills, experience and contact links. Similar to a resume site or engineering design portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111417);--ink:light-dark(#15181c,#e9ecef);--mute:light-dark(#5b6470,#9aa4b0);--line:light-dark(#d4d9df,#2c333b);--grid:light-dark(#eef2f6,#171c21);--acc:light-dark(#2f6fb2,#6ea9e6);--card:light-dark(#f6f8fa,#181d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+a{color:var(--acc)}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sample{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Archivo;font-weight:800;font-size:18px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:8px 0}
+nav a:hover{color:var(--acc)}
+</style>
+<nav><div class="wrap"><b>Will Huckaby</b><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;margin-bottom:18px}
+.hero p.lede{font-size:18px;max-width:34em;color:var(--mute);margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:var(--bg)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.tblock{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);background:var(--bg);max-width:520px}
+.tblock div{padding:8px 12px;border-right:1px solid var(--ink)}
+.tblock div:last-child{border-right:0}
+.tblock small{display:block;font-size:13px;color:var(--mute)}
+.tblock span{font-weight:600}
+.draw{width:100%;height:auto;display:block}
+.draw .s{fill:none;stroke:var(--ink);stroke-width:2}
+.draw .g{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
+.draw .t{fill:none;stroke:var(--ink)}
+.draw .d{stroke:var(--acc);stroke-width:1.5;fill:none}
+.draw text{font:500 14px Inter,sans-serif;fill:var(--acc)}
+.draw .c{stroke:var(--mute);stroke-width:1;stroke-dasharray:14 4 3 4}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 24s linear infinite}
+.spin.r{animation-direction:reverse;animation-duration:16s}
+@keyframes sp{to{transform:rotate(360deg)}}
+.photo{aspect-ratio:4/5;width:100%;max-width:420px;justify-self:center;border:2px solid var(--ink);border-radius:10px;background:var(--card);display:grid;place-items:center;color:var(--mute);font-weight:500;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.photo{order:-1;max-width:300px}}
+</style>
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Will Huckaby</h1>
+    <p class="lede">Mechanical engineering student at Tufts University, minoring in entrepreneurship. I'm a hardworking engineer, passionate about creating new solutions to challenging design problems.</p>
+    <div class="cta"><a class="btn p" href="#work">See projects</a><a class="btn" href="#contact">Get in touch</a></div>
+    <div class="tblock">
+      <div><small>School</small><span>Tufts University</span></div>
+      <div><small>Major</small><span>Mechanical Eng.</span></div>
+      <div><small>Class of</small><span>2028</span></div>
+    </div>
+  </div>
+  <div class="photo"><img src="img/headshot-1.jpg" alt="Will Huckaby"></div>
+</div></header>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink);padding:0;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card .art{aspect-ratio:16/10;background:var(--bg);border-bottom:1px solid var(--line);display:grid;place-items:center}
+.card .art svg{width:70%;height:80%}
+.card .art{overflow:hidden}
+.card .art img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center}
+.card .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:22px;font-weight:700}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:500}
+.meta{font-size:13px;color:var(--mute)}
+.art .s{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.art .a{fill:none;stroke:var(--acc);stroke-width:2}
+</style>
+<section id="work" class="band"><div class="wrap">
+  <div class="head"><div><h2>Projects</h2><p class="sample">Click any project to see the details, and any picture inside it to enlarge it.</p></div><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+dialog{border:0;border-radius:12px;padding:0;max-width:760px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);max-height:90vh}
+dialog::backdrop{background:rgb(10 12 15/.6)}
+dialog .art{aspect-ratio:16/8;display:grid;place-items:center;background:var(--card);border-bottom:1px solid var(--line)}
+dialog .art svg{height:80%;width:60%}
+dialog .art.ph{aspect-ratio:auto;background:#eceae6}
+dialog .art.ph img{max-height:60vh;width:auto;max-width:100%;display:block}
+dialog .in{padding:24px clamp(20px,4vw,36px) 32px}
+dialog h3{font-size:clamp(26px,3.5vw,34px);margin:6px 0 16px}
+dialog h4{font:700 16px Archivo,sans-serif;margin:22px 0 6px;color:var(--acc)}
+dialog p,dialog li{margin:0;font-size:16px}
+dialog ul{margin:0;padding-left:20px}
+.x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.figs figure{margin:0}
+.figs img{width:100%;display:block;border:1px solid var(--line);border-radius:6px}
+.figs figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr)}}
+.mfg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;margin-top:10px}
+.mfg figure{margin:0}
+.mfg img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:6px}
+.mfg figcaption{font-size:14px;line-height:1.45;color:var(--mute);margin-top:8px}
+.mfg figcaption b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.wide figure{margin:10px 0 0}
+.wide img{width:100%;display:block;border-radius:6px;border:1px solid var(--line)}
+.wide figcaption{font-size:14px;line-height:1.45;color:var(--mute);margin-top:8px}
+.wide figcaption b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.wide.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+@media(max-width:620px){.wide.g2{grid-template-columns:minmax(0,1fr)}}
+.zoomable img{cursor:zoom-in}
+#lb{position:fixed;inset:0;background:rgb(10 12 15/.9);display:none;place-items:center;padding:16px;z-index:10;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff}
+.scroll{overflow-x:auto}
+.req{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.req th,.req td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.req th{font-weight:600;color:var(--mute);font-size:13px}
+.req td{white-space:normal}
+.req td:first-child{min-width:2em}
+.mfg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mfg.four img{aspect-ratio:3/4}
+@media(max-width:620px){.mfg.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mfg.p34 img{aspect-ratio:3/4}
+.mfg.r43 img{aspect-ratio:4/3}
+.mfg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.mfg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.stats b{display:block;font:800 28px Archivo,sans-serif;color:var(--acc)}
+.stats small{color:var(--mute);font-size:13px}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><button class="x" id="close" aria-label="Close">×</button><div id="dbody" class="zoomable"></div><div id="lb" role="button" aria-label="Close enlarged image"><img alt=""></div></dialog>
+
+<style>
+#skills{background:var(--ink);color:var(--bg)}
+#skills h2{margin-bottom:28px}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.sk h3{font-size:20px;margin-bottom:12px;color:color-mix(in srgb,var(--acc) 55%,var(--bg))}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{padding:6px 12px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:6px;font-size:15px}
+</style>
+<section id="skills" class="band"><div class="wrap">
+  <h2>Tools I work with</h2>
+  <div class="sk" id="sk"></div>
+  
+</div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.ab p{margin:16px 0 0;max-width:36em}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl b{display:block;font:700 18px Archivo,sans-serif}
+.tl span{font-size:14px;color:var(--mute)}
+.tl p{margin:4px 0 0;font-size:15px}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="band" style="border-top:1px solid var(--line)"><div class="wrap ab">
+  <div>
+    <h2>About me</h2>
+    <p>I'm a junior from Tulsa, Oklahoma, studying mechanical engineering with a minor in entrepreneurship at Tufts, where I've made the Dean's List every semester.</p>
+    <p>Starting in high school, I spent three summers as a licensed apprentice electrician, wiring control panels in a manufacturing facility. Last summer I came back to the same company as a mechanical engineering intern, designing parts in SolidWorks and AutoCAD and building them myself. Now I'm a research assistant in Tufts' KOLab and president of my fraternity chapter.</p>
+    <p>Outside engineering I play tennis and pickleball, fish, and collect antiques.</p>
+    <p><a class="btn" href="https://www.linkedin.com/in/william-huckaby-5b48432b6/" style="margin-top:8px">View my LinkedIn</a></p>
+  </div>
+  <div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--acc);color:#fff}
+#contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+#contact p{margin:12px 0 0;font-size:18px;opacity:.9}
+.links{display:flex;flex-direction:column;gap:10px}
+.links a{color:#fff;font-weight:600;font-size:18px;text-decoration:none;border-bottom:2px solid rgb(255 255 255/.4);padding:6px 0}
+.links a:hover{border-color:#fff}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}
+</style>
+<section id="contact" class="band"><div class="wrap">
+  <div><h2>Let's build something.</h2><p>Reach out by email or on LinkedIn.</p></div>
+  <div class="links">
+    <a href="mailto:william.huckaby@tufts.edu">william.huckaby@tufts.edu</a>
+    <a href="mailto:will@huckaby.net">will@huckaby.net</a>
+    <a href="https://www.linkedin.com/in/william-huckaby-5b48432b6/">LinkedIn</a>
+  </div>
+</div></section>
+<footer>© 2026 Will Huckaby · Mechanical Engineering, Tufts University</footer>
+
+<script>
+{
+const art={
+gear:'<svg viewBox="0 0 200 120"><circle class="s" cx="100" cy="60" r="44" stroke-width="12" stroke-dasharray="9 9"/><circle class="s" cx="100" cy="60" r="38"/><circle class="s" cx="100" cy="60" r="10"/><path class="a" d="M100 6V2M100 118v-4"/></svg>',
+arm:'<svg viewBox="0 0 200 120"><path class="s" d="M40 108h60M70 108V92"/><circle class="s" cx="70" cy="86" r="8"/><path class="s" d="M70 86L112 42"/><circle class="s" cx="112" cy="42" r="7"/><path class="s" d="M112 42L156 60M156 60l12-10M156 60l12 10"/><path class="a" d="M84 70a22 22 0 0 1 10-18"/></svg>',
+wing:'<svg viewBox="0 0 200 120"><path class="s" d="M24 62C50 34 120 30 178 58C120 70 60 72 24 62Z"/><path class="a" d="M10 44h40M10 60h30M10 76h40"/><path class="s" d="M60 60h90" stroke-dasharray="4 5"/></svg>',
+beam:'<svg viewBox="0 0 200 120"><path class="s" d="M30 50h140v14H30zM30 64l-10 18h20zM170 64l-10 18h20z"/><path class="a" d="M100 18v28M94 38l6 8 6-8"/><path class="a" d="M30 96Q100 112 170 96" stroke-dasharray="4 4"/></svg>',
+heat:'<svg viewBox="0 0 200 120"><rect class="s" x="40" y="30" width="120" height="60" rx="6"/><path class="s" d="M56 30v60M72 30v60M88 30v60M104 30v60M120 30v60M136 30v60"/><path class="a" d="M10 60h26M164 60h26M184 54l6 6-6 6"/></svg>',
+bike:'<svg viewBox="0 0 200 120"><circle class="s" cx="50" cy="80" r="28"/><circle class="s" cx="150" cy="80" r="28"/><path class="s" d="M50 80L84 42h50L150 80M84 42L100 80L134 42M100 80H50M128 30h14"/></svg>'};
+const P=[
+{t:"The Lift Challenge",c:"Design",y:"December 2026 · ME 41",img:"img/force-mechanism-hd.jpg",real:1,s:"A lever mechanism that turns a 30 lb input into a 1,500 lbf output, built and load-tested.",tags:["SolidWorks","Instron","Mechanism design","Machining","Plasma cutting","Load testing"],prob:"Design a mechanism that outputs 1,500 lbf when loaded with 30 lb, a 50:1 mechanical advantage.",res:[["30 lb","input load"],["1,500 lbf","design output"],["1,445 lbf","test position 1 (−3.7%)"],["1,560 lbf","test position 2 (+4.0%)"]],cad:[["img/cad-iso.jpg","Full assembly","The complete mechanism modeled in SolidWorks: base plate, side walls, L brackets, gear train and lever arm."],["img/cad-top.jpg","Lever arm","A view from above showing the lever arm and how it connects to the gear train between the side walls."],["img/cad-gears.jpg","Gear train close-up","The rack and the keyed compound gears that multiply the lever arm's input force."]],mfg:[["img/mfg-shaft-keyway.jpg","Shaft","Cut to length on the cold saw, then a keyway was milled along it so keys could lock the gears in place."],["img/mfg-gears-shaft.jpg","Gears on the shaft","Both gears slid onto the keyed shaft, each with its own key to carry torque."],["img/mfg-side-walls.jpg","Side walls and L bracket","Walls cut on the plasma cutter, drilled on the drill press and fitted with bronze bushings. The L bracket was cut on the horizontal bandsaw and drilled on the drill press."],["img/mfg-lever-arm.jpg","Lever arm","The end of the arm was drilled and tapped on the lathe to take its fastener."],["img/mfg-base-plate.jpg","Base plate","Cut on the plasma cutter, sheared to final size on the ironworker and drilled on the drill press."],["img/mfg-align-bracket.jpg","Aluminum alignment bracket","Cut on the horizontal bandsaw, then drilled and tapped on the drill press."],["img/mfg-rack.jpg","Rack and position spacer","The rack gear was cut on the horizontal bandsaw and drilled and tapped on the drill press. The steel bar and aluminum block were made the same way, and they shift the machine 25 mm from test position 1 to test position 2."]],figs:[["img/instron-test-1.jpg","Test position 1: Instron reading peaks at 1,445 lbf."],["img/instron-test-2.jpg","Test position 2: Instron reading peaks at 1,560 lbf."]]},
+{t:"Gantry Robot",c:"Robotics",y:"December 2026 · ME 30",img:"img/gantry-robot.jpg",real:1,s:"A web-controlled robot that lifts an unknown weight, measures it with a load cell, carries it along a gantry and sorts it by weight.",tags:["Raspberry Pi","KB2040","Load cell","Onshape","3D printing"],prob:"Lift an unknown weight, detect how heavy it is, drive it through an obstacle course on a gantry and place it in the slot that corresponds to the weight read.",sec:[{h:"Running the course",c:"mfg p34",items:[["img/gantry-course-1.jpg","1. Start","The robot lifts the payload at the start of the course and begins driving along the gantry."],["img/gantry-course-2.jpg","2. Through the obstacles","The payload is raised and lowered to pass through the cutouts in the plywood wall."],["img/gantry-course-3.jpg","3. Drop-off","The yellow LED lit up for an intermediate weight, so the payload went into the middle slot."]]}],parts:[["img/gantry-side.jpg","Drive and lift","A Raspberry Pi hosts a website that controls the drive motor, moving the robot left and right along the gantry. A second motor raises and lowers the weight through the pulley and load cell."],["img/gantry-end.jpg","Chassis that grips the gantry","Designed in Onshape and 3D printed in one piece. Its profile wraps the gantry so the robot can't slip off, even while holding a weight of up to 1 kg."],["img/gantry-top.jpg","Electronics and sorting","An H-bridge drives both motors. A circuit connected to the load cell feeds a KB2040, which lights a red, yellow or green LED for a heavy, intermediate or light weight. A steel plate under the motor adds strength over the printed chassis."],["img/gantry-pulley.jpg","Pulley and lever arm","The 3D-printed pulley mounts on a steel bar that acts as a lever arm, so the load cell reads the weight more effectively. Its shape keeps the rope from slipping out of place."]]},
+{"t": "Custom PCBs: H-Bridge Motor Driver and Voltage Regulator", "c": "Electronics", "y": "October 2026 · ME 30", "img": "img/pcb-cover.jpg", "real": 1, "s": "Designed, laid out and soldered two circuit boards: an H-bridge that drives a DC motor both ways from a KB2040, and a 5 V and 3.3 V power supply.", "tags": ["KiCad", "PCB design", "Soldering", "H-bridge", "Voltage regulation"], "prob": "Design two printed circuit boards from schematic to finished hardware: a motor driver a microcontroller can control, and a power board that supplies the regulated voltages the electronics need.", "app": ["Drew both schematics and routed the two-layer board layouts in KiCad.", "H-bridge: two P-channel MOSFETs (FQP27P06) on the high side and two N-channel MOSFETs (IRLZ44N) on the low side, with 2N3904 transistors switching the P-channel gates so a KB2040 can run the motor forward or backward.", "Power board: an L7805 regulator for 5 V and an LM1117 for 3.3 V from one barrel-jack input, each with input and output capacitors.", "Soldered every component by hand and tested both boards."], "sec": [{"h": "H-bridge motor driver", "c": "wide g2", "items": [["img/pcb-hbridge-top.jpg", "Assembled board", "12 V comes in through the barrel jack or screw terminal, the motor connects at MOTOR, and the KB2040 wires to its three control pins. The green LED shows power."], ["img/pcb-hbridge-angle.jpg", "Power stage", "Four TO-220 MOSFETs form the bridge, with base resistors and the two 2N3904 gate-drive transistors beside them."], ["img/pcb-hbridge-schematic.png", "Schematic", "The full H-bridge: P-channel high side, N-channel low side, gate-drive transistors, power LED and connectors."], ["img/pcb-hbridge-layout.png", "Board layout", "Wide traces carry motor current between the jack, MOSFETs and motor terminal; thinner traces carry the control signals."]]}, {"h": "5 V and 3.3 V voltage regulator", "c": "wide g2", "items": [["img/pcb-reg-angle.jpg", "Assembled board", "One input feeds both regulators; the 5 V and 3.3 V outputs come out on separate header pins."], ["img/pcb-reg-top.jpg", "Top view", "The barrel jack and screw terminal for input, four filter capacitors and the two regulators."], ["img/pcb-reg-schematic.png", "Schematic", "An L7805 makes 5 V and an LM1117-3.3 makes 3.3 V, each with a capacitor on its input and output."], ["img/pcb-reg-layout.png", "Board layout", "Two-layer routing from the input jack to both regulators and the output headers."]]}]},
+{"t": "Product Teardown: Electric Scissors", "c": "CAD", "y": "February 2026 · ME 40", "img": "img/scissors-cutaway.jpg", "real": 1, "s": "Tore down a Hi-Spec 3.6 V cordless electric scissors, documented all 28 unique parts and rebuilt every one in a SolidWorks assembly.", "tags": ["SolidWorks", "CAD assembly", "Reverse engineering", "Bill of materials", "Function structure"], "prob": "Take apart a pair of cordless electric scissors, work out how every part functions and how it was made, and model each component in one CAD assembly.", "app": ["Used the product first, then compared our experience with online reviews and its specifications.", "Measured the outside and documented its visual cues, how users hold it and its settings.", "Took it apart in nine steps and recorded each part's material and manufacturing process.", "Mapped the energy, material and information flows in a function structure.", "Modeled every part in SolidWorks and built the full assembly with exploded views."], "res": [["28", "unique parts"], ["39", "total pieces"], ["9", "disassembly steps"]], "how": "Pressing the safety lock and the trigger together closes the circuit between the battery and the motor. The motor spins an offset bearing attached to a motion converter, which turns the rotation into linear motion. That motion moves the upper blade up and down to cut. Pressing the trigger harder makes the blades run faster.", "notes": ["The safety lock is finicky, and it isn't obvious that it only has to be pressed to start, not held the whole time.", "No instructions came in the box. A short guide would help new users get past the safety lock.", "One of the two batteries didn't work. Inside, a wire between the cell and the PCB had broken off, the same fault other buyers reported in reviews."], "sec": [{"h": "The real product", "c": "mfg two r43", "items": [["img/scissors-product.jpg", "As purchased", "The cordless electric scissors before the teardown."], ["img/scissors-opened.jpg", "Case opened", "The two case halves split apart, showing the motor, trigger, wiring and battery contacts inside."]]}, {"h": "External dimensions", "c": "wide", "items": [["img/td-dimensions.jpg", "Measured views", "Front, side and back views with key measurements, including the 203.47 mm overall length."]]}, {"h": "Function structure", "c": "wide", "items": [["img/td-function.jpg", "System model", "How energy, material and information flow through the case, trigger, motor, battery, rotational-to-linear converter and scissor head."]]}, {"h": "CAD model", "c": "wide g2", "items": [["img/scissors-exterior.jpg", "Assembled", "The finished SolidWorks assembly with the case closed."], ["img/td-exploded-1.jpg", "Exploded, top view", "Every part laid out along the assembly axis."], ["img/td-exploded-2.jpg", "Exploded, angled", "The case halves, motor, battery and scissor head pulled apart."], ["img/td-exploded-3.jpg", "Exploded, front view", "The drive train from motor to blades, between the case halves."], ["img/td-exploded-4.jpg", "Exploded, isometric", "All parts spread out, with the battery, trigger and lock below."], ["img/td-exploded-5.jpg", "Exploded, side view", "The battery, case, motor and blades in line."]]}, {"h": "Teardown", "c": "wide", "items": [["img/scissors-teardown.jpg", "Every component, labeled", "The scissors fully disassembled and labeled, including the motor, the rotational-to-linear converter, the trigger, springs and locks, the lithium-ion battery, the charging dock and every screw."]]}, {"h": "Disassembly steps", "c": "mfg", "items": [["img/td-step-1.jpg", "1. Remove the scissor head", "Press the scissor lock and pull the head out."], ["img/td-step-2.jpg", "2. Remove the battery", "Pinch the sides of the battery and slide it out."], ["img/td-step-3.jpg", "3. Open the case", "Unscrew the five case screws and lift off the right case half."], ["img/td-step-4.jpg", "4. Lift out the motor assembly", "The motor, offset bearing, converter and guides come out by hand."], ["img/td-step-5.jpg", "5. Remove the trigger", "The trigger and its spring lift out by hand."], ["img/td-step-6.jpg", "6. Remove the safety lock", "The lock and its spring lift out by hand."], ["img/td-step-7.jpg", "7. Take apart the motor", "Flip up the tabs with needle-nose pliers, pull off the motor cap and unscrew the bracket screws to free the stator and rotor."], ["img/td-step-8.jpg", "8. Take apart the scissor head", "Remove its two screws to free the blades, pin, spacer, spring and both case halves."], ["img/td-step-9.jpg", "9. Take apart the battery", "Remove three screws to separate the inner and outer cases, the cell and the PCB."]]}], "tbl": {"h": "Bill of materials", "cols": ["#", "Part", "Qty", "Material", "Process"], "rows": [["1", "Left case", "1", "ABS plastic", "Injection molded"], ["2", "Right case", "1", "ABS plastic", "Injection molded"], ["3", "Left scissor case", "1", "ABS plastic", "Injection molded"], ["4", "Right scissor case", "1", "ABS plastic", "Injection molded"], ["5", "Battery case (outside)", "1", "ABS plastic", "Injection molded"], ["6", "Battery case (inside)", "1", "ABS plastic", "Injection molded"], ["7", "Battery and PCB", "1", "Lithium, carbon, aluminum, fiberglass, resin", "Pressing, printing, soldering"], ["8", "Trigger", "1", "ABS plastic", "Injection molded"], ["9", "Stator and bushing", "1", "Aluminum", "Die casting"], ["10", "Rotor", "1", "Copper", "Winding"], ["11", "Motor cap and brushes", "1", "ABS plastic, copper", "Soldering, sintering, injection molding"], ["12", "Motor bracket", "1", "ABS plastic", "Injection molded"], ["13", "Lock", "1", "ABS plastic", "Injection molded"], ["14", "Circuit breaker and terminals", "1", "ABS plastic, aluminum", "Soldering, bending, injection molding"], ["15", "Trigger spring", "1", "Steel", "Coiling"], ["16", "Lock spring", "1", "Steel", "Coiling"], ["17", "Scissor spring", "1", "Steel", "Coiling"], ["18", "Upper scissor blade", "1", "Stainless steel", "Stamped"], ["19", "Lower scissor blade", "1", "Stainless steel", "Stamped"], ["20", "Scissor lock", "1", "ABS plastic", "Injection molded"], ["21", "Scissor lock spring", "1", "Steel", "Coiling"], ["22", "Scissor pin", "1", "Stainless steel", "Hot rolling"], ["23", "Scissor spacer", "1", "ABS plastic", "Injection molded"], ["24", "Offset bearing", "1", "Stainless steel", "Forging, flashing, heat treating"], ["25", "Case, scissor and battery screws (M2.5 tapping, 5 mm)", "10", "Steel", "Cold forming"], ["26", "Motor bracket screws (M2×0.4)", "2", "Steel", "Cold forming"], ["27", "Rotational-to-linear converter", "1", "ABS plastic", "Injection molded"], ["28", "Converter guides", "2", "ABS plastic", "Injection molded"]]}},
+{t:"Flow Around a Cylinder and an SR-71",c:"Fluids",y:"December 2026 · ME 51",img:"img/flow-cover.jpg",real:1,s:"Measured water flow around a cylinder and a laser-cut SR-71 outline with PIV, then compared it with 2D and 3D COMSOL simulations.",tags:["PIV","PIVlab","COMSOL","SolidWorks","Laser cutting"],prob:"Measure how flow changes around a cylinder as the Reynolds number rises, check the measurements against 2D and 3D CFD, then repeat the study on a shape we designed ourselves.",res:[["64.5–688.5","cylinder Reynolds numbers"],["346","SR-71 Reynolds number"],["375,838","3D mesh elements"]],sec:[
+{h:"Geometry and fabrication",c:"mfg",items:[["img/flow-geo-cylinder.jpg","Geometry A: cylinder","A 25 mm cylinder, provided for the lab, sitting in the seeded water layer."],["img/flow-geo-sr71-cad.jpg","Geometry B: SolidWorks sketch","A top-view outline of the SR-71 Blackbird, sketched in SolidWorks and exported as a DXF."],["img/flow-geo-sr71-cut.jpg","Geometry B: laser cut","The outline laser cut from acrylic, 33.5 mm long, placed in the flow cell."]]},
+{h:"PIV: flow around the cylinder",c:"wide",items:[["img/flow-cyl-run1.jpg","Run 1 · Re 64.5 · 0.003 m/s","The flow stays nearly attached, with a small, symmetric low-speed region behind the cylinder."],["img/flow-cyl-run2.jpg","Run 2 · Re 258.2 · 0.012 m/s","The flow separates from the back of the cylinder and forms a steady recirculation two to three diameters long."],["img/flow-cyl-run3.jpg","Run 3 · Re 688.5 · 0.032 m/s","The wake turns asymmetric and unsteady as vortices shed from the cylinder. Transitions came at higher Re than textbook values, likely because friction from the shallow tray's bottom damps vorticity."]]},
+{h:"Derived fields",c:"wide g2",items:[["img/flow-cyl-vorticity.jpg","Vorticity","Opposite-signed vorticity forms on the top and bottom of the cylinder and travels downstream; it is near zero elsewhere."],["img/flow-cyl-divergence.jpg","Divergence","A splotchy, near-zero divergence field, consistent with incompressible water plus PIV noise."]]},
+{h:"COMSOL simulations",c:"wide g2",items:[["img/flow-comsol-2d-run1.jpg","2D, Run 1 speed","Steady laminar Navier–Stokes with a no-slip cylinder; 2,984 domain elements, solved in 3 s."],["img/flow-comsol-2d-run2.jpg","2D, Run 2 speed","Captures the stagnation point, faster side flow and wake, but the wake runs all the way to the outlet because 2D ignores friction from the tray's bottom."],["img/flow-comsol-3d-surface.jpg","3D free-surface velocity","A 6.4 mm deep layer with a no-slip bottom; 375,838 elements, solved in 25 s. The wake ends about two diameters back, much closer to PIV."],["img/flow-comsol-3d-depth.jpg","3D velocity through the depth","The upstream profile is parabolic through the depth, which is why PIV at the surface reads the fastest layer of flow."]]},
+{h:"Flow around the SR-71",c:"wide g2",items:[["img/flow-sr71-piv.jpg","PIV velocity · Re 346","The flow stays attached along the pointed nose and separates at the sharp tail, leaving a recirculation bubble behind it."],["img/flow-sr71-vorticity.jpg","PIV vorticity","Vortices of about +3 and −3 1/s form above and below the shape."],["img/flow-sr71-comsol.jpg","COMSOL velocity","Shows the same features as PIV, with a longer low-speed region behind the tail."],["img/flow-sr71-comsol-vort.jpg","COMSOL vorticity","Matches the measured vorticity along the nose and downstream; the simulated recirculation bubble is longer."]]}]},
+{t:"Stick & Slide: Assistive Art Station",c:"Design",y:"December 2025 · ME 40",img:"img/sd-final-holder.jpg",real:1,s:"A magnetic paper holder and a slide-in drying rack that let an artist with cerebral palsy paint and set her work to dry on her own.",tags:["SolidWorks","3D printing","Laser cutting","Acrylic wire bending","User-centered design"],prob:"An artist with cerebral palsy needed someone's help to secure paper to her workstation and to move each finished painting to dry. That interrupted her workflow and limited her independence in every session. The goal was a system that lets her hold a sheet, paint it and set it to dry without help.",sec:[
+{h:"Final design",c:"mfg two r43",items:[["img/sd-final-holder.jpg","Paper holder","A laser-cut acrylic base with steel plates at the corners. Magnets hold each corner of the sheet and tip off easily when she is done, and a cutout tab makes the page easy to slide off."],["img/sd-final-rack.jpg","Drying rack","Clear acrylic, laser cut and bent into slanted slots, so a wet sheet slides into place and stays visible. Dry sheets come out from the side."]]},
+{h:"Using the paper holder",c:"mfg r43",items:[["img/sd-use-holder-1.jpg","1. Place the sheet","Set the paper on the base with its corners on the metal plates."],["img/sd-use-holder-2.jpg","2. Add the magnets","Drop a magnet anywhere on each corner of the sheet."],["img/sd-use-holder-3.jpg","3. Paint","The sheet stays put while she works."],["img/sd-use-holder-4.jpg","4. Tip the magnets off","Knock the magnets over and off the sheet."],["img/sd-use-holder-5.jpg","5. Slide the page off","Use the tab at the edge of the holder to pull the page free."]]},
+{h:"Using the drying rack",c:"mfg four",items:[["img/sd-use-rack-1.jpg","1. Line up","Hold the wet sheet at a slanted slot."],["img/sd-use-rack-2.jpg","2. Slide it in","The sheet slides down into place. The middle slot can push it the rest of the way."],["img/sd-use-rack-3.jpg","3. Let it dry","Each sheet rests on its own shelf."],["img/sd-use-rack-4.jpg","4. Remove from the side","Once dry, the painting slides out from the side of the rack."]]},
+{h:"Idea development",c:"mfg two",items:[["img/sd-sketch-rack.jpg","Drying rack sketch","Slanted slots make it easy to drop paper in, with enough gap to pull it back out."],["img/sd-sketch-holder.jpg","Paper holder sketch","A magnetic surface with four magnets to pin the corners of the sheet."]]},
+{h:"Prototypes",c:"mfg two",items:[["img/sd-proto-rack.jpg","Cardboard drying rack","Tested the slanted drop slot and notches that make the paper easy to grab."],["img/sd-proto-holder.jpg","Steel-sheet holder","A large steel sheet with rough cardboard grips for the magnets proved the magnetic hold."]]}],
+tbl:{h:"Engineering requirements",cols:["Metric","Units","Importance (1–5)","Marginal","Ideal"],rows:[["Minutes of assistance","min","5","10","0"],["Removal time","s","5","120","under 30"],["Life span","hours of use","5","750","1,500"],["Friction","N","4","3","0"],["Movement while painting","mm","4","2","0"],["Weight","lb","4","10","5"],["Clamping strength","N","3","5","10"],["Visible damage to paper","%","3","under 5","0"],["Obstructed area of paper","%","3","10","5"],["Lift or buckling of paper","mm","2","2","0"],["Cost","$","1","60","40"]]},
+next:"With more time, we would refine the drying rack's material to stay transparent while sliding consistently, and cut the friction between paper and acrylic for smoother sliding."},
+{"t": "Rack and Pinion Embosser", "c": "Design", "y": "March 2026 · ME 40", "img": "img/emb-cover.jpg", "real": 1, "s": "A motor-driven embosser where a rack and pinion presses 3D-printed dies, with a custom gear train to slow the motor down.", "tags": ["SolidWorks", "Gear train design", "Rack and pinion", "Laser cutting", "3D printing"], "prob": "Build an embosser around an assigned mechanism, a rack and pinion. The motor spins too fast to press a die with control, so the design needed a gear train to slow its output before it reaches the rack.", "app": ["Designed a gear train of 15-, 50- and 30-tooth gears that slows the motor before two pinions drive the rack from both sides.", "Laser cut the gears and rack from wood and the enclosure, guides and motor mount from acrylic.", "3D printed two die designs, a smiley face and a star, plus the die holder that bolts to the bottom of the rack.", "Modeled the 26-part assembly in SolidWorks and made the exploded assembly drawing with a bill of materials."], "sec": [{"h": "The build", "c": "mfg p34", "items": [["img/emb-front.jpg", "Front", "The rack runs down the center between two pinions, with the die holder at its tip and the printed dies below."], ["img/emb-angle.jpg", "Gear train", "The motor's 15-tooth gear drives the 50-tooth gear, and the 30-tooth gears carry the motion to the pinions."], ["img/emb-side.jpg", "Side", "Acrylic guides keep the rack and the die in line as they move."]]}, {"h": "Assembly drawings", "c": "wide", "items": [["img/emb-drawing-1.png", "Exploded assembly", "All 26 part types, numbered and called out, with the bill of materials."], ["img/emb-drawing-2.png", "Assembly views", "Top, front and side views plus an isometric view of the finished embosser."]]}]}];
+const S=[["CAD & design", ["SolidWorks", "2D AutoCAD", "Onshape", "KiCad", "Engineering drawings", "P&IDs"]], ["Analysis & testing", ["COMSOL", "PIV (PIVlab)", "Instron testing", "Load cells"]], ["Fabrication", ["Mill", "Lathe", "Drill press", "Plasma cutter", "Waterjet", "Press brake", "Cold saw", "Horizontal bandsaw", "Ironworker", "Laser cutting", "3D printing", "Acrylic bending"]], ["Electronics", ["Soldering", "PCB design", "Control panel wiring", "H-bridge motor control", "Raspberry Pi", "KB2040"]]];
+const T=[["Research Assistant · Tufts KOLab", "Sep 2026 – present", "Designing and building a racetrack-shaped aquarium to film and analyze how fish navigate turns."], ["President · Theta Chi, Epsilon Theta Chapter", "Dec 2026 – present", "Elected to lead a 67-member chapter, directing a 5-person executive board and 12 chair and committee positions."], ["Mechanical Engineering Intern · Industrial Controls of Oklahoma / Cryonova", "May – Aug 2026", "Designed brackets, risers and panels in SolidWorks and AutoCAD for electrical panels, drew them for fabrication and built them with 3D printing, laser cutting, waterjet and a press brake. Edited cryogenic P&IDs and troubleshot cryogenic helium compressors and liquefiers."], ["Licensed Apprentice Electrician · Industrial Controls of Oklahoma", "Summers 2023 – 2025", "Wired electrical control panels to customer blueprints and schematics, and drilled, tapped, cut and ground panels and enclosures."], ["B.S. Mechanical Engineering, Minor in Entrepreneurship · Tufts University", "Expected May 2028", "GPA 3.76. Dean's List every semester."]];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById('grid'),fil=document.getElementById('filters'),dlg=document.getElementById('dlg'),db=document.getElementById('dbody');
+const cats=["All",...new Set(P.map(p=>p.c))];let cur="All";
+const draw=()=>{fil.innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${e(c)}">${e(c)}</button>`).join('');
+grid.innerHTML=P.map((p,i)=>cur==="All"||p.c===cur?`<button class="card" data-i="${i}"><div class="art">${p.img?`<img src="${e(p.img)}" alt="${e(p.t)}">`:art[p.a]}</div><div class="bd"><span class="meta">${e(p.c)}${p.y?` · ${e(p.y)}`:''}</span><h3>${e(p.t)}</h3><p>${e(p.s)}</p><div class="tags">${p.tags.map(t=>`<span>${e(t)}</span>`).join('')}</div></div></button>`:'').join('');};
+draw();
+fil.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){cur=b.dataset.c;draw();}});
+grid.addEventListener('click',ev=>{const b=ev.target.closest('.card');if(!b)return;const p=P[b.dataset.i];
+db.innerHTML=`<div class="art${p.img?' ph':''}">${p.img?`<img src="${e(p.img)}" alt="${e(p.t)}">`:art[p.a]}</div><div class="in"><span class="meta">${e(p.c)}${p.y?` · ${e(p.y)}`:''}</span><h3 id="dt">${e(p.t)}</h3><div class="tags">${p.tags.map(t=>`<span>${e(t)}</span>`).join('')}</div><h4>The problem</h4><p>${e(p.prob)}</p>${p.app?`<h4>What I did</h4><ul>${p.app.map(a=>`<li>${e(a)}</li>`).join('')}</ul>`:''}${p.how?`<h4>How it works</h4><p>${e(p.how)}</p>`:''}${p.notes?`<h4>What we found</h4><ul>${p.notes.map(n=>`<li>${e(n)}</li>`).join('')}</ul>`:''}${p.res?`<div class="stats">${p.res.map(r=>`<div><b>${e(r[0])}</b><small>${e(r[1])}</small></div>`).join('')}</div>`:''}${p.sec?p.sec.map(g=>`<h4>${e(g.h)}</h4><div class="${e(g.c||'wide')}">${g.items.map(m=>`<figure><img src="${e(m[0])}" alt="${e(m[1])}" loading="lazy"><figcaption><b>${e(m[1])}</b>${e(m[2])}</figcaption></figure>`).join('')}</div>`).join(''):''}${p.tbl?`<h4>${e(p.tbl.h)}</h4><div class="scroll"><table class="req"><thead><tr>${p.tbl.cols.map(c=>`<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${p.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}${p.next?`<h4>Next steps</h4><p>${e(p.next)}</p>`:''}${p.parts?`<h4>How it works</h4><div class="mfg two">${p.parts.map(m=>`<figure><img src="${e(m[0])}" alt="${e(m[1])}" loading="lazy"><figcaption><b>${e(m[1])}</b>${e(m[2])}</figcaption></figure>`).join('')}</div>`:''}${p.cad?`<h4>CAD model</h4><div class="mfg">${p.cad.map(m=>`<figure><img src="${e(m[0])}" alt="${e(m[1])}" loading="lazy"><figcaption><b>${e(m[1])}</b>${e(m[2])}</figcaption></figure>`).join('')}</div>`:''}${p.mfg?`<h4>Manufacturing</h4><div class="mfg">${p.mfg.map(m=>`<figure><img src="${e(m[0])}" alt="${e(m[1])}" loading="lazy"><figcaption><b>${e(m[1])}</b>${e(m[2])}</figcaption></figure>`).join('')}</div>`:''}${p.figs?`<h4>Instron test results</h4><div class="figs">${p.figs.map(f=>`<figure><img src="${e(f[0])}" alt="${e(f[1])}" loading="lazy"><figcaption>${e(f[1])}</figcaption></figure>`).join('')}</div>`:''}${p.real?'':'<p class="sample" style="margin-top:18px">Sample content.</p>'}</div>`;
+dlg.showModal();});
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+const lb=document.getElementById('lb');
+db.addEventListener('click',ev=>{const im=ev.target.closest('figure img, .art img');if(!im)return;lb.firstElementChild.src=im.src;lb.firstElementChild.alt=im.alt;lb.classList.add('on');});
+lb.addEventListener('click',ev=>{ev.stopPropagation();lb.classList.remove('on');});
+dlg.addEventListener('close',()=>lb.classList.remove('on'));
+dlg.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&lb.classList.contains('on')){ev.preventDefault();lb.classList.remove('on');}});
+dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close();});
+document.getElementById('sk').innerHTML=S.map(([h,l])=>`<div><h3>${e(h)}</h3><ul>${l.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('tl').innerHTML=T.map(([b,s,p])=>`<li><b>${e(b)}</b><span>${e(s)}</span><p>${e(p)}</p></li>`).join('');
+addEventListener("claude:export",ev=>ev.detail.setRows("#grid",P.map(p=>({Project:p.t,Category:p.c,When:p.y||"",Summary:p.s,Tools:p.tags.join(", ")}))));
+}
+</script>
+</body>
+</html>
